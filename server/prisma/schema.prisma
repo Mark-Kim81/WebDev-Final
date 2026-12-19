@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Deck {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  lastScore   Int?
+  lastTotal   Int?
+  position    Int      @default(0)
+  deleted     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  cards       Card[]
+}
+
+model Card {
+  id        Int      @id @default(autoincrement())
+  question  String   @default("")
+  answer    String
+  imageUrl  String?
+  mastered  Boolean  @default(false)
+  position  Int      @default(0)
+  deleted   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  deckId    Int
+}
